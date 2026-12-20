@@ -1,0 +1,450 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Uniqueness of snowflake exponents for embeddings between Lp spaces}}
+\title{Uniqueness of snowflake exponents\\for embeddings between $L_p$ spaces}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Let $2<q\le p<\infty$. We prove that the $\alpha$-snowflake of
+$\ell_q$ admits no bi-Lipschitz embedding into any real $L_p$ space
+when $0<\alpha<q/p$. Together with the known maximum exponent for
+$L_q$ into $L_p$, this establishes uniqueness of the exponent $q/p$.
+In particular, for $p>2$ neither $\ell_p$ nor $L_p$ contains a
+bi-Lipschitz copy of any of its strict snowflakes. When $q=p$ we
+give a polynomial distortion lower bound on finite grids. The proof combines a directional average
+on a discrete torus with the Mazur map. In the unequal-exponent case
+a second average over sparse random half-turns controls the radius of
+the map to which the torus estimate is applied.
+\end{abstract}
+
+\section{Introduction}
+
+For $0<\alpha\le1$, the $\alpha$-snowflake of a metric space $(M,d)$
+is $(M,d^\alpha)$. We call it strict if $\alpha<1$.
+All normed spaces in our statements are real. We use $L_s$ without a specified measure for
+$L_s(\R)$ with Lebesgue measure.
+
+Naor \cite[Question~36]{N} and Eskenazis \cite[Question~1]{E} ask
+whether some infinite-dimensional Banach space fails to contain
+a bi-Lipschitz copy of one of its strict snowflakes. We answer this
+affirmatively, for example with $\ell_4$ and $\alpha=1/2$.
+Naor and Schechtman \cite[Question~1.9]{NS} ask whether an embedding
+of the $\alpha$-snowflake of $L_q$ into $L_p$ for $2<q\le p<\infty$
+and $0<\alpha<1$ forces $\alpha=q/p$. We prove the necessary lower bound on the exponent.
+
+\begin{theorem}\label{main}
+Let $2<q\le p<\infty$ and $0<\alpha<q/p$. Then the $\alpha$-snowflake
+of $\ell_q$ does not embed bi-Lipschitzly into $L_p(\Omega,\mu;\R)$
+for any measure space $(\Omega,\mu)$.
+\end{theorem}
+
+\begin{corollary}\label{uniq}
+For $2<q\le p<\infty$ and $0<\alpha\le1$, the $\alpha$-snowflake of
+$L_q$ embeds bi-Lipschitzly into $L_p$ if and only if $\alpha=q/p$.
+\end{corollary}
+\begin{proof}
+Disjoint unit interval indicators span an isometric copy of $\ell_q$
+after closure, so Theorem~\ref{main} excludes $\alpha<q/p$.
+When $q<p$, Naor \cite[Theorem~3]{Naor} proved that the maximum
+exponent is $q/p$. The isometric embedding at this endpoint is due
+to Mendel and Naor \cite[Remark~5.10]{MN}. For clarity,
+with Lebesgue measure and $s,t\in\R$, $t\ne0$, use
+\[
+ K=\int_{\R}\frac{|1-e^{it}|^p}{|t|^{1+q}}\,dt,\qquad
+ Tf(s,t)=K^{-1/p}\frac{1-e^{itf(s)}}{|t|^{(1+q)/p}} .
+\]
+Here $0<K<\infty$ since $0<q<p$ and
+$|1-e^{it}|\le\min\{2,|t|\}$. For each $s$, substitution in the
+$t$ integral gives
+\[
+ \int_{\R}|Tf(s,t)-Tg(s,t)|^p\,dt=|f(s)-g(s)|^q,
+\]
+with both sides zero when $f(s)=g(s)$. Integrating in $s$ proves
+the isometry, and taking $g=0$ gives membership in $L_p$.
+Replace each complex value $z$ by the real function
+$u\mapsto c_p\operatorname{Re}(e^{iu}z)$ on $[0,2\pi)$, where
+$c_p^{-p}=\int_0^{2\pi}|\cos u|^p\,du$. This real-linear map
+preserves norms by rotation invariance. The product space
+$\R^2\times[0,2\pi)$ is measure isomorphic modulo null sets to the
+line. Indeed, $(s,t,u)\mapsto(s,2\pi t,u/(2\pi))$ preserves volume.
+Match the resulting unit cubes bijectively with unit intervals and
+interlace the three sequences of binary digits on each cube.
+The inverse splits the digits, and the cylinder probabilities agree.
+For both maps the ambiguous expansions form null sets.
+For $q=p$, the identity realizes $\alpha=1$.
+The convention $L_s([0,1])$ in \cite{NS} gives the same result.
+Indeed, writing $\psi(t)=\tan(\pi(t-1/2))$ for $0<t<1$, substitution
+shows that $f\mapsto(\psi')^{1/s}f\circ\psi$ is an onto linear
+isometry from $L_s(\R)$ to $L_s([0,1])$.
+\end{proof}
+
+We first prove the equal-exponent case directly on a finite grid.
+It already yields the Banach space example, independently of the
+maximum-exponent theorem. The general case uses one further estimate
+for independent random variables.
+
+\begin{theorem}\label{thm}
+Let $2<p<\infty$, $0<\alpha<1$, and $n\ge 1$ be an integer. Set
+\[
+ \beta=\frac{1}{2+\alpha(p-2)},\qquad m=\lceil n^\beta\rceil,\qquad
+ G=\{0,1,\ldots,2m\}^{2n}\subset\ell_p^{2n}.
+\]
+For every measure space $(\Omega,\mu)$, if $F:G\to L_p(\Omega,\mu;\R)$
+satisfies
+\begin{equation}\label{dist}
+ \norm{u-v}_p^\alpha\le \norm{F(u)-F(v)}_p
+                  \le D\norm{u-v}_p^\alpha\qquad(u,v\in G),
+\end{equation}
+then
+\[
+ D\ge c_{p,\alpha}\,n^{\alpha(\beta-1/p)}
+ =c_{p,\alpha}\,n^{\frac{\alpha(1-\alpha)(p-2)}{p(2+\alpha(p-2))}},
+\]
+where $c_{p,\alpha}>0$ depends only on $p$ and $\alpha$.
+\end{theorem}
+
+Here and below a positive scaling factor in front of both bounds in
+\eqref{dist} can be removed by rescaling $F$. Since $\beta>1/p$, the
+distortion tends to infinity with $n$.
+
+\begin{corollary}\label{cor}
+For $2<p<\infty$ no strict snowflake of real $\ell_p$ embeds
+bi-Lipschitzly into a real $L_p$ space. In particular, both $\ell_p$
+and $L_p(\R)$ fail to contain bi-Lipschitz copies of their own strict
+snowflakes.
+\end{corollary}
+\begin{proof}
+All the grids of Theorem~\ref{thm} lie isometrically in $\ell_p$ by zero
+padding. An embedding would restrict to maps of the grids with a common
+distortion bound. The counting measure on the positive integers gives
+$\ell_p$ as a target, and the indicators of pairwise disjoint unit
+intervals in $\R$ span an isometric copy of $\ell_p$ after closure.
+\end{proof}
+
+In particular one can fix $X=\ell_4(\mathbb N;\R)$, with
+$\norm{x}_4=(\sum_k |x_k|^4)^{1/4}$, and $\alpha=1/2$. The distortion
+bound in this case is $c n^{1/24}$. For clarity, Minkowski's inequality
+gives the triangle inequality for this norm, and the unit vectors are
+linearly independent. A Cauchy sequence has coordinatewise limits.
+Every finite partial sum of fourth powers of the differences from a
+sufficiently late term to the limit is bounded by the fourth power of
+the corresponding Cauchy tolerance, by passage to the limit in a finite
+sum. Taking the supremum over the partial sums gives convergence in
+$\ell_4$ and membership of the limit in $\ell_4$. Thus this is a fixed
+infinite-dimensional real Banach space.
+
+\section{A torus inequality}
+
+In this section $m,n$ are arbitrary positive integers. Put
+$\T=(\Z/(4m)\Z)^n$, write $e_j$ for the $j$th unit vector, and use
+uniform probability on $\T$ and on $\{-1,1\}^n$. For a function
+$f:\T\to L_p(\Omega,\mu;\R)$ define
+\[
+ h_j(x)=\E_\eps f(x+\eps-\eps_j e_j), \qquad 1\le j\le n.
+\]
+Only the other $n-1$ coordinates are moved. The dependence on $j$ is
+important for the identity \eqref{sign} below. At a common center,
+all these directional differences become first-order coefficients
+of a single function on the sign cube. This lets us bound the sum
+over the directions before integrating on the target measure space.
+
+\begin{lemma}\label{lem}
+Suppose $2<p<\infty$ and, for all $x\in\T$ and $\eps\in\{-1,1\}^n$,
+\[
+ \norm{f(x)}_p\le H,\qquad
+ \norm{f(x+\eps)-f(x)}_p\le R.
+\]
+Then
+\begin{equation}\label{torus}
+ \sum_{j=1}^n\E_x\norm{h_j(x+2m e_j)-h_j(x)}_p^p
+ \le C_p\,m^2 H^{p-2}R^2,\qquad C_p=p^2 2^{2p-4}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the scalar Mazur map $M(t)=\operatorname{sgn}(t)|t|^{p/2}$, with
+$M(0)=0$, applied pointwise to map $L_p$ into $L_2$. For real $s,t$,
+\begin{equation}\label{mazur}
+ |s-t|^p\le 2^{p-2}|M(s)-M(t)|^2.
+\end{equation}
+For equal signs use $(a+b)^{p/2}\ge a^{p/2}+b^{p/2}$ on nonnegative
+arguments. For opposite signs use convexity at the midpoint of
+$|s|$ and $|t|$.
+
+Fix $x$. Choose representatives of the finitely many values of $f$
+and work pointwise on $\Omega$. Write
+\[
+ a=\E_\eps f(x+\eps),\qquad
+ b_j=\E_\eps \eps_j f(x+\eps),\qquad
+ U=(\E_\eps |f(x+\eps)|^p)^{1/p}.
+\]
+Conditioning on the sign $\eps_j$ gives
+\begin{equation}\label{sign}
+ h_j(x+e_j)=a+b_j,\qquad h_j(x-e_j)=a-b_j.
+\end{equation}
+Since $\E_\eps\eps_j=0$, $b_j$ is also the coefficient of $\eps_j$
+in $f(x+\eps)-f(x)$. The functions $\eps\mapsto\eps_j$ are
+orthonormal. Hence
+\begin{equation}\label{bessel}
+ \sum_j |b_j|^2\le \E_\eps |f(x+\eps)-f(x)|^2 =: V^2.
+\end{equation}
+Indeed, subtract $\sum_j b_j\eps_j$ from $f(x+\eps)-f(x)$ and expand
+the nonnegative mean square.
+
+Both $|a|$ and each $|b_j|$ are at most $U$. The derivative of $M$
+has magnitude $(p/2)|t|^{p/2-1}$, including at zero. By the mean value
+theorem on $[-2U,2U]$ and \eqref{sign}--\eqref{bessel},
+\[
+ \sum_j |M(h_j(x+e_j))-M(h_j(x-e_j))|^2
+ \le p^2(2U)^{p-2}\sum_j |b_j|^2
+ \le p^2 2^{p-2}U^{p-2} V^2 .
+\]
+Finite averaging and Jensen's inequality give
+\[
+ \int U^p\,d\mu\le H^p,\qquad
+ \int V^p\,d\mu\le\E_\eps\norm{f(x+\eps)-f(x)}_p^p\le R^p.
+\]
+Integrating and applying H\"older's inequality with exponents
+$p/(p-2)$ and $p/2$ yields, with $g_j=M\circ h_j$,
+\begin{equation}\label{short}
+ \sum_j\norm{g_j(x+e_j)-g_j(x-e_j)}_2^2
+ \le p^2 2^{p-2} H^{p-2}R^2 .
+\end{equation}
+
+For each $j$ telescope $g_j(x+2m e_j)-g_j(x)$ over the $m$ successive
+steps of length two. The squared norm of the sum is at most $m$ times
+the sum of the squared norms. Averaging over $x$, each step has the
+same mean square by translation invariance, so
+\[
+ \E_x\norm{g_j(x+2m e_j)-g_j(x)}_2^2
+ \le m^2\E_x\norm{g_j(x+e_j)-g_j(x-e_j)}_2^2.
+\]
+Apply \eqref{mazur} to the long increments, integrate, sum over $j$,
+and use \eqref{short} to obtain \eqref{torus}.
+\end{proof}
+
+\section{Proof of the finite obstruction}
+
+Write $\rho$ for shortest-path distance on the cycle $\Z/(4m)\Z$,
+and set
+\[
+ P(t)=(\rho(t,0),\rho(t,m)),\qquad
+ \Phi(x)=(P(x_1),\ldots,P(x_n))\in G .
+\]
+Each scalar coordinate of $P$ changes by at most one per cycle edge.
+Moreover $\rho(t+2m,s)=2m-\rho(t,s)$, so
+$\norm{P(t+2m)-P(t)}_\infty\ge m$: the larger of
+$|\rho(t,0)-m|$ and $|\rho(t,m)-m|$ is at least $m/2$.
+Indeed, these absolute values are the distances to the two sets
+$\{m,3m\}$ and $\{0,2m\}$, respectively, whose mutual distance is $m$.
+
+Let $F$ satisfy \eqref{dist} and put $f(x)=F(\Phi(x))-F(\Phi(0))$.
+The diameter bound for $G$ and the edge bounds give the hypotheses
+of Lemma~\ref{lem} with
+\[
+ R=D(2n)^{\alpha/p},\qquad H=(2m)^\alpha R .
+\]
+In fact $\norm{f(x+z)-f(x)}_p\le R$ whenever $z\in\{-1,0,1\}^n$.
+Consequently $\norm{h_j(x)-f(x)}_p\le R$ for every $j,x$. At the same
+time \eqref{dist} gives $\norm{f(x+2m e_j)-f(x)}_p\ge m^\alpha$.
+The triangle inequality now gives
+\[
+ \norm{h_j(x+2m e_j)-h_j(x)}_p\ge m^\alpha-2R.
+\]
+
+If $R\ge m^\alpha/4$, then $D\ge 2^{-\alpha/p} n^{\alpha(\beta-1/p)}/4$.
+Otherwise \eqref{torus} gives
+\[
+ n\,2^{-p}m^{\alpha p}
+ \le C_p\,m^2(2m)^{\alpha(p-2)}D^p(2n)^\alpha .
+\]
+Thus $D^p\ge c'_{p,\alpha}n^{1-\alpha}m^{-2(1-\alpha)}$
+for some $c'_{p,\alpha}>0$. Now $m\le 2 n^\beta$ and
+\[
+ (1-\alpha)(1-2\beta)=\alpha(p\beta-1).
+\]
+Taking $p$th roots proves the required bound in the second case as
+well. \hfill$\square$
+
+\section{Sparse half-turns}
+
+The diameter estimate in Section~3 grows with the number of
+coordinates. To avoid this loss for $q<p$, we split the map into
+its average under random half-turns and a remainder. The expected
+number of half-turns stays fixed as $n$ grows, so the remainder
+has bounded radius. We control the average by the following
+inequality, whose constant is uniform in the input probabilities.
+
+\begin{lemma}\label{projection}
+If $Y$ takes values in a real $L_p$ space, $2\le p<\infty$, and is a function
+of independent finite-valued random variables $\xi_1,\ldots,\xi_n$,
+then
+\[
+ \sum_j \E\norm{\E[Y\mid \xi_j]-\E Y}_p^p
+ \le 2^{p-1}\E\norm{Y}_p^p.
+\]
+\end{lemma}
+\begin{proof}
+Set $M_j=\E[Y\mid \xi_1,\ldots,\xi_j]$, with $M_0=\E Y$.
+Independence gives
+$\E[M_j-M_{j-1}\mid \xi_j]=\E[Y\mid \xi_j]-\E Y$.
+For reals $u,v$,
+\[
+ \left|\frac{u+v}{2}\right|^p+\left|\frac{u-v}{2}\right|^p
+ \le\left(\frac{u^2+v^2}{2}\right)^{p/2}
+ \le\frac{|u|^p+|v|^p}{2}.
+\]
+Integrate this inequality for $u=M_j$, $v=M_{j-1}$. After expectation,
+the first term on the left is at least $\E\norm{M_{j-1}}_p^p$ by
+conditional Jensen. Thus
+\[
+ \E\norm{M_j-M_{j-1}}_p^p\le
+ 2^{p-1}(\E\norm{M_j}_p^p-\E\norm{M_{j-1}}_p^p).
+\]
+Sum and apply conditional Jensen to the differences.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose that $A:\ell_q\to L_p(\Omega,\mu;\R)$ satisfies
+\[
+ \norm{u-v}_q^\alpha\le\norm{A(u)-A(v)}_p\le D\norm{u-v}_q^\alpha
+ \qquad (u,v\in\ell_q)
+\]
+for fixed $D<\infty$ after rescaling. Put $r=\alpha p/q<1$.
+For positive integers $n,m$ write $\T=(\Z/(4m)\Z)^n$ and $\tau_j x=x+2m e_j$.
+For cycle distance $\rho$ on $\Z/(4m)\Z$ put
+\[
+ P(t)=m^{-1}(\rho(t,0),\rho(t,m)),\qquad
+ f(x)=A((P(x_1),\ldots,P(x_n),0,\ldots)).
+\]
+Each scalar changes by at most $1/m$ along one edge. A half-turn
+changes the pair by at least one in the maximum norm, since the
+absolute changes are $2/m$ times the distances to $\{0,2m\}$ and
+$\{m,3m\}$ in some order. Thus
+\begin{equation}\label{local}
+ \norm{f(\tau_j x)-f(x)}_p\ge1,\qquad
+ \norm{f(x+z)-f(x)}_p\le B:=D\big((2n)^{1/q}/m\big)^\alpha
+\end{equation}
+for $z\in\{-1,0,1\}^n$.
+
+Fix an integer $k\ge1$, take $n>2k$, and let the $\xi_j$ be independent
+bits with probability $\delta=k/n$ of one. Write
+$\tau_\xi x=x+2m\sum_j \xi_j e_j$ and define
+\[
+ u(x)=\E_\xi f(\tau_\xi x),\qquad g=f-u.
+\]
+For fixed $x$ let $Y=f(\tau_\xi x)-f(x)$. A simultaneous half-turn
+on $s$ axes changes at most $2s$ input entries by at most two each.
+By concavity of $t^r$,
+\begin{equation}\label{radius}
+ \norm{g(x)}_p^p\le\E\norm{Y}_p^p
+ \le D^p 2^{\alpha p+r}\E\bigg[\Big(\sum_j\xi_j\Big)^r\bigg]
+ \le D^p 2^{\alpha p+r}k^r=:H^p.
+\end{equation}
+
+Write $a_b=\E[f(\tau_\xi x)\mid \xi_j=b]$ for $b=0,1$ at fixed $j,x$.
+The other bits have the same law under either conditioning.
+Since the half-turns commute and square to the identity, replacing
+$x$ by $\tau_j x$ swaps $a_0$ and $a_1$. Therefore
+\[
+ u(\tau_j x)-u(x)=(1-2\delta)(a_1-a_0),\qquad
+ \E[Y\mid\xi_j]-\E Y=(\xi_j-\delta)(a_1-a_0).
+\]
+Since $\E|\xi_j-\delta|^p\ge\delta(1-\delta)^p\ge2^{-p}\delta$,
+Lemma~\ref{projection} and \eqref{radius} give
+\begin{equation}\label{low}
+ \sum_j\norm{u(\tau_j x)-u(x)}_p^p
+ \le 2^{2p-1}\delta^{-1} H^p
+ = 2^{2p-1+\alpha p+r}D^p n k^{r-1}.
+\end{equation}
+
+Translations commute with averaging over half-turns, so
+$\norm{g(x+z)-g(x)}_p\le2B$ for the steps in \eqref{local}.
+Let $g_j(x)=\E_\eps g(x+\eps-\eps_j e_j)$ denote the directional
+averages of Section~2 applied to $g$. Thus
+$\norm{g_j(x)-g(x)}_p\le2B$. Using \eqref{local} and
+$f=u+g$, the triangle inequality gives
+\[
+ 1\le \norm{u(\tau_j x)-u(x)}_p+
+      \norm{g_j(\tau_j x)-g_j(x)}_p+4B.
+\]
+Take the $L_p$ norm over uniform $(x,j)$, and apply \eqref{low}
+and \eqref{torus} with $R=2B$ to obtain
+\[
+ 1\le (2^{2p-1+\alpha p+r}D^p k^{r-1})^{1/p}
+      +\big(C_p m^2 H^{p-2}(2B)^2/n\big)^{1/p}+4B .
+\]
+First choose $k$ large enough to make the first term less than $1/3$.
+Then take $m=\lceil c n^{1/q}\rceil$ with fixed $c$ sufficiently large
+to make $4B<1/3$. Finally let $n$ tend to infinity. The bound $H$
+is fixed, $B$ is bounded and $m^2/n\to0$ since $q>2$, a contradiction.
+At the endpoint $\alpha=q/p$, $r=1$ and increasing $k$ no longer
+decreases the first term.
+\end{proof}
+
+\section*{Scope of the Lean formalization}
+
+The accompanying Lean~4 project proves the existence assertion of
+Naor and Eskenazis in full. The theorem \texttt{Snow.answer} fixes
+$X=\ell_4(\mathbb N;\R)$ and $\alpha=1/2$, proves completeness and
+infinite dimensionality, and quantifies over every finite $D\ge1$
+and every map $X\to X$. The theorem \texttt{Snow.exists\_snowflake}
+packages this witness in existential form.
+
+The code uses a variant of Sections~2 and~3. Each cycle traverses the
+boundary of a square of side $m$. Boolean steps in $\{0,1\}^n$
+give adjacent endpoints in the averaging identity, so a half-turn
+takes $2m$ unit steps. A common finite set of target coordinates
+retains at least half the fourth power of each pairwise distance
+among the finitely many images. With $n=L^8$ and $m=L^3$, the
+formal estimate forces $L\le524800D^4$ for every positive integer $L$,
+which is impossible. The general exponent statements, the grid rate
+of Theorem~\ref{thm} and the sparse half-turn argument are proved
+on paper only.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript, wrote the Lean code and performed internal AI reviews.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{E} A. Eskenazis,
+\emph{Average distortion embeddings, nonlinear spectral gaps, and
+a metric John theorem (after Assaf Naor)}, S\'eminaire Bourbaki,
+Exp.\ 1188, January 2022,
+\href{https://www.bourbaki.fr/TEXTES/Exp1188-Eskenazis.pdf}{p.~12}.
+\bibitem{MN} M. Mendel and A. Naor,
+\emph{Euclidean quotients of finite metric spaces},
+Adv. Math. \textbf{189} (2004), 451--494.
+\href{https://arxiv.org/pdf/math/0406349}{arXiv:math/0406349, pp.~29--30}.
+\bibitem{N} A. Naor, \emph{An average John theorem},
+Geom.\ Topol.\ \textbf{25} (2021), 1631--1717.
+\href{https://arxiv.org/pdf/1905.01280v2}{arXiv:1905.01280v2, p.~29}.
+\bibitem{Naor} A. Naor,
+\emph{Discrete Riesz transforms and sharp metric $X_p$ inequalities},
+Ann. of Math. (2) \textbf{184} (2016), 991--1016.
+\href{https://annals.math.princeton.edu/2016/184-3/p09}{Theorem~3, p.~993}.
+\bibitem{NS} A. Naor and G. Schechtman, \emph{Metric $X_p$ inequalities},
+Forum Math.\ Pi \textbf{4} (2016), e3.
+\href{https://doi.org/10.1017/fmp.2016.1}{doi:10.1017/fmp.2016.1}.
+\end{thebibliography}
+\end{document}
+
+
