@@ -1,6 +1,6 @@
 name = "snowflake_general"
 version = "1.0.0"
-defaultTargets = ["Snow", "SnowGeneral"]
+defaultTargets = ["Snow", "SnowGeneral", "SnowLebesgue"]
 
 [[require]]
 name = "mathlib"
@@ -12,3 +12,6 @@ name = "SnowGeneral"
 
 [[lean_lib]]
 name = "Snow"
+
+[[lean_lib]]
+name = "SnowLebesgue"

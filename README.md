@@ -14,13 +14,13 @@ Section 3 treats equal exponents using finite grids. For the half-snowflake of $
 
 Section 4 introduces sparse random half-turns. The average has small mean increments on individual axes. Subtracting it leaves a map of bounded radius to which Section 2 applies. The new restriction $\alpha\ge q/p$ is proved independently of the earlier maximum-exponent theorem.
 
-## Formal verification and subsequent extension
+## Formal verification and subsequent extensions
 
 The [Lean 4 project](lean/README.md) now includes a proof of **Theorem 1** for every real $2<q\le p<\infty$, every $0<\alpha<q/p$ and every measure space in the target. The statement is [SnowGeneral.theorem_one](lean/SnowGeneral.lean). The formal proof uses a lazy random walk and a scalar inequality for matrices of pairwise costs. The [proof guide](lean/README.md) explains the differences from the argument in Section 4.
 
 The PDF and LaTeX source are unchanged from the first release. Their formalization note describes the code available at that time. The original proof of the Banach-space existence statement remains in [Snow.answer and Snow.exists_snowflake](lean/Snow.lean). It treats the half-snowflake of real $\ell_4$, verifies completeness and infinite dimensionality, and quantifies over every map and finite distortion bound.
 
-The code establishes the lower restriction on the exponent in Theorem 1 for source $\ell_q$. The transfer to source $L_q(\mathbb R)$, the earlier maximum-exponent theorem and the endpoint isometry used in Corollary 2 are outside this formalization. The sharper quantitative grid rate in Theorem 3 also remains a paper result.
+The [Lebesgue-space extension](lean/SnowLebesgue.lean) verifies the isometric inclusion of $\ell_q$ into $L_q(\mathbb R)$ via the indicators of disjoint unit intervals. The theorem `SnowLebesgue.theorem_one_line` proves the lower restriction on the exponent for source $L_q(\mathbb R)$ and any real $L_p$ target. The earlier maximum-exponent theorem and the endpoint isometry used in Corollary 2 remain outside this formalization. The sharper quantitative grid rate in Theorem 3 also remains a paper result.
 
 ## Reproduction
 
@@ -38,12 +38,13 @@ With Lean managed by elan and network access for the pinned dependencies and cac
 cd lean
 sha256sum -c SHA256SUMS
 lake exe cache get
-lake build Snow SnowGeneral
+lake build Snow SnowGeneral SnowLebesgue
 lake env lean Audit.lean
 lake env lean GeneralAudit.lean
+lake env lean LebesgueAudit.lean
 ~~~
 
-[Audit.lean](lean/Audit.lean) and [GeneralAudit.lean](lean/GeneralAudit.lean) print the key statements and axiom dependencies. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](lean/Audit.lean), [GeneralAudit.lean](lean/GeneralAudit.lean) and [LebesgueAudit.lean](lean/LebesgueAudit.lean) print the key statements and axiom dependencies. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Disclosure
 

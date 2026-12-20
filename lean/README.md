@@ -1,6 +1,6 @@
 # Lean proofs of the snowflake obstruction
 
-This directory contains two Lean 4 developments. The first proves the full existence statement in [Naor, Question 36](https://arxiv.org/pdf/1905.01280v2#page=29) and [Eskenazis, Question 1](https://www.bourbaki.fr/TEXTES/Exp1188-Eskenazis.pdf#page=12). The extension proves Theorem 1 of the [paper](../main.pdf). The paper's formalization note describes the first release. The subsequent development is included here without changing the paper.
+The first Lean 4 proof establishes the full existence statement in [Naor, Question 36](https://arxiv.org/pdf/1905.01280v2#page=29) and [Eskenazis, Question 1](https://www.bourbaki.fr/TEXTES/Exp1188-Eskenazis.pdf#page=12). Two extensions prove Theorem 1 of the [paper](../main.pdf) and its consequence for source $L_q(\mathbb R)$. The paper's formalization note describes the first release. The subsequent developments are included here without changing the paper.
 
 ## Statements
 
@@ -14,7 +14,7 @@ $$
 
 fails. Rescaling the target eliminates any common positive factor in these bounds. No finiteness or $\sigma$-finiteness hypothesis is made on $\mu$.
 
-The code proves the obstruction for $\ell_q$ in Theorem 1. The passage from $\ell_q$ to the source $L_q(\mathbb R)$ in Corollary 2, the previously known maximum-exponent theorem, the endpoint isometry and the sharper grid rate in Theorem 3 lie outside this formalization.
+[SnowLebesgue.theorem_one_line](SnowLebesgue.lean) proves the same assertion with $L_q(\mathbb R)$ as the source and Lebesgue measure on the line. The previously known maximum-exponent theorem, the isometry at $\alpha=q/p$ and the sharper grid rate in Theorem 3 lie outside this formalization.
 
 ## Reproduction
 
@@ -23,12 +23,24 @@ Use [Lean 4.33.1](lean-toolchain) and the Mathlib revision `0df444a360eaa60ab8c1
 ~~~sh
 sha256sum -c SHA256SUMS
 lake exe cache get
-lake build Snow SnowGeneral
+lake build Snow SnowGeneral SnowLebesgue
 lake env lean Audit.lean
 lake env lean GeneralAudit.lean
+lake env lean LebesgueAudit.lean
 ~~~
 
-The local checksum list covers all Lean source files, including both audit files, and the three toolchain and dependency files. [Audit.lean](Audit.lean) checks the original proof. [GeneralAudit.lean](GeneralAudit.lean) checks the extension. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+The local checksum list covers all Lean source files, including the three audit files, and the three toolchain and dependency files. [Audit.lean](Audit.lean) checks the original proof. [GeneralAudit.lean](GeneralAudit.lean) checks Theorem 1. [LebesgueAudit.lean](LebesgueAudit.lean) checks the transfer to source $L_q(\mathbb R)$. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+## Passing to the Lebesgue space on the line
+
+[SnowLebesgue.sequence_isometry](SnowLebesgue.lean) constructs an isometry $J$ for every real $q\ge1$. For a sequence $x$ indexed by the nonnegative integers, put $Jx(t)=x_k$ on $[k,k+1)$ and $Jx(t)=0$ for $t<0$. The unit intervals are disjoint and each has measure one, so
+
+$$
+ \int_{\mathbb R}|Jx(t)-Jy(t)|^q\,dt
+ =\sum_{k=0}^{\infty}|x_k-y_k|^q=\|x-y\|_q^q.
+$$
+
+For any map $F$ from $L_q(\mathbb R)$ to the target, Theorem 1 applied to $F\circ J$ gives a pair violating the snowflake bounds. Their images under $J$ remain distinct and have the same distance, so they witness the violation for $F$.
 
 ## How the extension proves Theorem 1
 
