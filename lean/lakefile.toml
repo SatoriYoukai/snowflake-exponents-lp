@@ -1,11 +1,14 @@
-name = "snowflake_self"
+name = "snowflake_general"
 version = "1.0.0"
-defaultTargets = ["Snow"]
+defaultTargets = ["Snow", "SnowGeneral"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[lean_lib]]
+name = "SnowGeneral"
 
 [[lean_lib]]
 name = "Snow"

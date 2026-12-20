@@ -14,11 +14,13 @@ Section 3 treats equal exponents using finite grids. For the half-snowflake of $
 
 Section 4 introduces sparse random half-turns. The average has small mean increments on individual axes. Subtracting it leaves a map of bounded radius to which Section 2 applies. The new restriction $\alpha\ge q/p$ is proved independently of the earlier maximum-exponent theorem.
 
-## Formal verification
+## Formal verification and subsequent extension
 
-The [Lean 4 project](lean/README.md) proves the original Banach-space existence statement in full. [Snow.answer and Snow.exists_snowflake](lean/Snow.lean) give the concrete witness and the existential assertion. Every map and every finite distortion bound are quantified. The proof uses finite truncations of the actual infinite-dimensional target.
+The [Lean 4 project](lean/README.md) now includes a proof of **Theorem 1** for every real $2<q\le p<\infty$, every $0<\alpha<q/p$ and every measure space in the target. The statement is [SnowGeneral.theorem_one](lean/SnowGeneral.lean). The formal proof uses a lazy random walk and a scalar inequality for matrices of pairwise costs. The [proof guide](lean/README.md) explains the differences from the argument in Section 4.
 
-The formal proof uses a different choice of grid and step size. Its bound at $n=L^8$ and $m=L^3$ is $L\le524800D^4$ for any hypothetical global embedding of distortion $D$. The general exponents, the sharper grid bound in Section 3 and the uniqueness argument in Section 4 are paper results.
+The PDF and LaTeX source are unchanged from the first release. Their formalization note describes the code available at that time. The original proof of the Banach-space existence statement remains in [Snow.answer and Snow.exists_snowflake](lean/Snow.lean). It treats the half-snowflake of real $\ell_4$, verifies completeness and infinite dimensionality, and quantifies over every map and finite distortion bound.
+
+The code establishes the lower restriction on the exponent in Theorem 1 for source $\ell_q$. The transfer to source $L_q(\mathbb R)$, the earlier maximum-exponent theorem and the endpoint isometry used in Corollary 2 are outside this formalization. The sharper quantitative grid rate in Theorem 3 also remains a paper result.
 
 ## Reproduction
 
@@ -36,11 +38,12 @@ With Lean managed by elan and network access for the pinned dependencies and cac
 cd lean
 sha256sum -c SHA256SUMS
 lake exe cache get
-lake build Snow
+lake build Snow SnowGeneral
 lake env lean Audit.lean
+lake env lean GeneralAudit.lean
 ~~~
 
-[Audit.lean](lean/Audit.lean) prints the key statements and axiom dependencies. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
+[Audit.lean](lean/Audit.lean) and [GeneralAudit.lean](lean/GeneralAudit.lean) print the key statements and axiom dependencies. The only expected axioms are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Disclosure
 
